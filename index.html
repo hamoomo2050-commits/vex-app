@@ -2,58 +2,90 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
-  <title>VEX Mining — نظام التعدين الذكي</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>VEX MINING</title>
   <script src="https://telegram.org/js/telegram-web-app.js"></script>
-  <script src="https://unpkg.com/@tonconnect/ui@latest/dist/tonconnect-ui.min.js"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg-dark: #070B12;
-      --card-bg: rgba(16, 24, 39, 0.85);
-      --card-border: rgba(0, 245, 160, 0.16);
-      --accent-primary: #00F5A0;
-      --accent-secondary: #00D9F5;
-      --accent-gold: #FBBF24;
-      --text-main: #F8FAFC;
-      --text-muted: #94A3B8;
-      --danger: #EF4444;
+      --bg: #070d0b;
+      --card: #0e1a16;
+      --card-elevated: #13231d;
+      --emerald: #00d68f;
+      --emerald-soft: rgba(0, 214, 143, 0.14);
+      --gold: #f5c451;
+      --text: #eef7f3;
+      --muted: #8aa399;
+      --border: rgba(0, 214, 143, 0.2);
     }
 
     * {
       box-sizing: border-box;
       margin: 0;
       padding: 0;
-      font-family: 'Cairo', sans-serif;
-      -webkit-tap-highlight-color: transparent;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
     }
 
     body {
-      background: radial-gradient(circle at top right, #0D1F2D 0%, var(--bg-dark) 55%);
-      color: var(--text-main);
+      background: radial-gradient(circle at top, #122a22 0%, var(--bg) 65%);
+      color: var(--text);
       min-height: 100vh;
       padding-bottom: 92px;
-      overflow-x: hidden;
     }
 
-    .en-num {
-      font-family: 'Space Grotesk', sans-serif;
-      direction: ltr;
-      display: inline-block;
-    }
-
-    /* Top Header (Redesigned: Brand on right, Balance pill on left) */
     .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      background: rgba(7, 13, 11, 0.88);
+      backdrop-filter: blur(12px);
       position: sticky;
       top: 0;
-      z-index: 50;
-      display: flex;
-      justify-content: space-between;
+      z-index: 20;
+    }
+
+    .balance-pill {
+      display: inline-flex;
       align-items: center;
-      padding: 14px 18px;
-      background: rgba(7, 11, 18, 0.88);
-      backdrop-filter: blur(14px);
-      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      gap: 6px;
+      background: var(--card-elevated);
+      border: 1px solid rgba(245, 196, 81, 0.35);
+      padding: 7px 13px;
+      border-radius: 999px;
+      font-weight: 800;
+      font-size: 13px;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+
+    .lang-switch {
+      display: inline-flex;
+      align-items: center;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .lang-btn {
+      border: none;
+      background: transparent;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 700;
+      padding: 5px 9px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .lang-btn.active {
+      background: linear-gradient(135deg, var(--emerald), #18f0a8);
+      color: #04120c;
+      box-shadow: 0 0 14px rgba(0, 214, 143, 0.35);
     }
 
     .brand {
@@ -62,854 +94,506 @@
       gap: 10px;
     }
 
-    .brand-logo {
-      width: 36px;
-      height: 36px;
-      border-radius: 10px;
-      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      font-weight: 900;
-      color: #041014;
-      font-size: 16px;
-      box-shadow: 0 0 18px rgba(0, 245, 160, 0.35);
-    }
-
-    .brand-text h1 {
-      font-size: 15px;
-      font-weight: 900;
-      letter-spacing: 0.5px;
-      background: linear-gradient(90deg, #fff, var(--accent-primary));
-      -webkit-background-clip: text;
-      -webkit-text-fill-color: transparent;
-    }
-
-    .brand-text span {
-      font-size: 10px;
-      color: var(--text-muted);
-      display: block;
-      margin-top: -3px;
-    }
-
-    .balance-pill {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      background: rgba(0, 245, 160, 0.08);
-      border: 1px solid rgba(0, 245, 160, 0.28);
-      padding: 6px 12px;
-      border-radius: 999px;
-    }
-
-    .token-badge {
-      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
-      color: #041014;
-      font-weight: 800;
-      font-size: 11px;
-      padding: 2px 7px;
-      border-radius: 6px;
-      font-family: 'Space Grotesk', sans-serif;
-    }
-
-    /* Container & Cards */
-    .container {
-      max-width: 480px;
-      margin: 0 auto;
-      padding: 16px;
-    }
-
-    .page {
-      display: none;
-      animation: fadeIn 0.25s ease;
-    }
-
-    .page.active {
-      display: block;
-    }
-
-    @keyframes fadeIn {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
-
-    .card {
-      background: var(--card-bg);
-      border: 1px solid var(--card-border);
-      border-radius: 20px;
-      padding: 18px;
-      margin-bottom: 14px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
-    }
-
-    /* Hero Mining Core (New Circular/Reactor Layout) */
-    .reactor-card {
-      text-align: center;
-      position: relative;
-      overflow: hidden;
-      background: linear-gradient(180deg, rgba(16, 32, 48, 0.92) 0%, rgba(11, 18, 30, 0.95) 100%);
-    }
-
-    .reactor-ring {
-      width: 168px;
-      height: 168px;
-      margin: 12px auto 16px;
-      border-radius: 50%;
-      border: 3px dashed rgba(0, 245, 160, 0.35);
+    .brand-meta {
       display: flex;
       flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      position: relative;
-      box-shadow: inset 0 0 30px rgba(0, 245, 160, 0.12), 0 0 25px rgba(0, 217, 245, 0.12);
-      transition: all 0.4s ease;
     }
 
-    .reactor-ring.mining {
-      border-style: solid;
-      border-color: var(--accent-primary);
-      animation: pulseGlow 2s infinite;
+    .brand-title {
+      font-weight: 800;
+      font-size: 14px;
+      letter-spacing: 0.4px;
     }
 
-    @keyframes pulseGlow {
-      0%, 100% { box-shadow: inset 0 0 25px rgba(0, 245, 160, 0.2), 0 0 20px rgba(0, 245, 160, 0.25); }
-      50% { box-shadow: inset 0 0 40px rgba(0, 245, 160, 0.38), 0 0 35px rgba(0, 217, 245, 0.45); }
-    }
-
-    .reactor-amount {
-      font-size: 32px;
-      font-weight: 700;
-      color: #fff;
-    }
-
-    .reactor-sub {
+    .brand-sub {
       font-size: 11px;
-      color: var(--accent-primary);
-      margin-top: 2px;
+      color: var(--muted);
     }
 
-    /* Buttons */
-    .btn-primary {
-      width: 100%;
-      padding: 14px;
-      border: none;
-      border-radius: 14px;
-      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
-      color: #041014;
+    .brand-badge {
+      width: 34px;
+      height: 34px;
+      border-radius: 10px;
+      background: linear-gradient(135deg, var(--emerald), var(--gold));
+      color: #06100c;
       font-weight: 900;
       font-size: 15px;
-      cursor: pointer;
-      transition: transform 0.15s ease, opacity 0.2s;
-      box-shadow: 0 6px 20px rgba(0, 245, 160, 0.28);
-    }
-
-    .btn-primary:active {
-      transform: scale(0.98);
-    }
-
-    .btn-secondary {
-      background: rgba(255, 255, 255, 0.06);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      color: var(--text-main);
-      padding: 10px 14px;
-      border-radius: 12px;
-      font-weight: 700;
-      font-size: 13px;
-      cursor: pointer;
-    }
-
-    /* Stats Grid (3 Columns Top Row + Quick Actions) */
-    .stats-grid-3 {
       display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      margin-bottom: 14px;
+      place-items: center;
+      flex-shrink: 0;
     }
 
-    .stat-box {
-      background: var(--card-bg);
-      border: 1px solid rgba(255, 255, 255, 0.07);
-      border-radius: 16px;
-      padding: 12px 10px;
-      text-align: center;
+    .tabs {
+      display: flex;
+      justify-content: center;
+      gap: 8px;
+      padding: 16px 16px 12px;
+      flex-wrap: wrap;
     }
 
-    .stat-box .label {
-      font-size: 11px;
-      color: var(--text-muted);
+    .tab-btn {
+      background: var(--card);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      padding: 8px 15px;
+      border-radius: 11px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 13px;
+      transition: all 0.2s ease;
+    }
+
+    .tab-btn.active {
+      background: var(--emerald);
+      color: #05120d;
+      border-color: var(--emerald);
+      font-weight: 700;
+    }
+
+    .container {
+      max-width: 640px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    .panel {
+      display: none;
+      background: linear-gradient(180deg, var(--card-elevated) 0%, var(--card) 100%);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 20px;
+      box-shadow: 0 14px 34px rgba(0, 0, 0, 0.35);
+    }
+
+    .panel.active {
+      display: block;
+    }
+
+    .panel h2 {
+      font-size: 18px;
+      margin-bottom: 5px;
+    }
+
+    .panel p.desc {
+      color: var(--muted);
+      font-size: 13px;
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+
+    .task-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: rgba(255, 255, 255, 0.025);
+      border: 1px solid var(--border);
+      border-radius: 15px;
+      padding: 15px;
+    }
+
+    .task-title {
+      font-weight: 700;
+      font-size: 14px;
       margin-bottom: 4px;
     }
 
-    .stat-box .val {
-      font-size: 16px;
-      font-weight: 700;
-      color: var(--text-main);
-    }
-
-    /* Progress Bar */
-    .progress-wrap {
-      background: rgba(255, 255, 255, 0.07);
-      height: 8px;
-      border-radius: 99px;
-      overflow: hidden;
-      margin: 10px 0;
-    }
-
-    .progress-fill {
-      height: 100%;
-      width: 0%;
-      background: linear-gradient(90deg, var(--accent-primary), var(--accent-secondary));
-      transition: width 0.4s ease;
-    }
-
-    /* Sub-tabs */
-    .sub-tabs {
-      display: flex;
-      gap: 8px;
-      background: rgba(255, 255, 255, 0.04);
-      padding: 5px;
-      border-radius: 14px;
-      margin-bottom: 14px;
-    }
-
-    .sub-tab {
-      flex: 1;
-      text-align: center;
-      padding: 8px;
-      border-radius: 10px;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text-muted);
-      cursor: pointer;
-    }
-
-    .sub-tab.active {
-      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
-      color: #041014;
-    }
-
-    /* Calendar 30 Days */
-    .cal-grid {
-      display: grid;
-      grid-template-columns: repeat(5, 1fr);
-      gap: 8px;
-      margin-top: 12px;
-    }
-
-    .cal-day {
-      background: rgba(255, 255, 255, 0.04);
-      border: 1px solid rgba(255, 255, 255, 0.08);
-      border-radius: 10px;
-      padding: 8px 4px;
-      text-align: center;
-      font-size: 11px;
-    }
-
-    .cal-day.today {
-      border-color: var(--accent-primary);
-      background: rgba(0, 245, 160, 0.14);
-    }
-
-    .cal-day.claimed {
-      opacity: 0.45;
-      background: rgba(0, 245, 160, 0.05);
-    }
-
-    /* Inputs */
-    .input-group {
-      margin-bottom: 12px;
-    }
-
-    .input-group label {
-      display: block;
+    .task-reward {
+      color: var(--gold);
       font-size: 12px;
-      color: var(--text-muted);
-      margin-bottom: 6px;
+      font-weight: 700;
     }
 
-    .input-field {
-      width: 100%;
-      background: rgba(0, 0, 0, 0.35);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-radius: 12px;
-      padding: 12px;
-      color: #fff;
-      font-size: 14px;
-      outline: none;
+    .btn-action {
+      background: var(--emerald);
+      color: #05120d;
+      border: none;
+      padding: 9px 18px;
+      border-radius: 11px;
+      font-weight: 700;
+      font-size: 13px;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: transform 0.15s ease, opacity 0.2s ease;
     }
 
-    .input-field:focus {
-      border-color: var(--accent-primary);
+    .btn-action:active {
+      transform: scale(0.97);
     }
 
-    /* Bottom Navigation (Rearranged Order: التعدين في المنتصف كزر رئيسي بارز) */
+    .btn-action.done {
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border: 1px solid rgba(0, 214, 143, 0.35);
+      cursor: default;
+    }
+
+    .status-toast {
+      margin-top: 12px;
+      font-size: 12px;
+      color: var(--emerald);
+      min-height: 18px;
+    }
+
+    .mine-box {
+      text-align: center;
+      padding: 14px 8px;
+    }
+
+    .mine-circle {
+      width: 146px;
+      height: 146px;
+      margin: 16px auto;
+      border-radius: 50%;
+      background: radial-gradient(circle at 30% 30%, #1ef8b0, #05583d);
+      border: 3px solid var(--gold);
+      display: grid;
+      place-items: center;
+      color: #04100b;
+      font-weight: 900;
+      font-size: 18px;
+      cursor: pointer;
+      box-shadow: 0 0 38px rgba(0, 214, 143, 0.28);
+      user-select: none;
+      transition: transform 0.12s ease;
+    }
+
+    .mine-circle:active {
+      transform: scale(0.95);
+    }
+
+    .mine-hint {
+      color: var(--muted);
+      font-size: 12.5px;
+      line-height: 1.5;
+    }
+
     .bottom-nav {
       position: fixed;
       bottom: 0;
       left: 0;
       right: 0;
-      background: rgba(10, 15, 25, 0.95);
-      backdrop-filter: blur(16px);
-      border-top: 1px solid rgba(255, 255, 255, 0.08);
-      display: flex;
-      justify-content: space-around;
-      align-items: center;
-      padding: 8px 6px 12px;
-      z-index: 100;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      background: rgba(8, 15, 13, 0.95);
+      border-top: 1px solid var(--border);
+      backdrop-filter: blur(12px);
+      z-index: 20;
     }
 
     .nav-item {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 4px;
-      color: var(--text-muted);
-      font-size: 11px;
-      font-weight: 700;
+      padding: 10px 6px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
       cursor: pointer;
-      padding: 6px 10px;
-      border-radius: 12px;
-      transition: 0.2s;
+      border: none;
+      background: transparent;
+      font-weight: 600;
     }
 
     .nav-item.active {
-      color: var(--accent-primary);
+      color: var(--emerald);
+      font-weight: 700;
     }
 
     .nav-center {
-      background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
-      color: #041014 !important;
-      padding: 10px 16px;
-      border-radius: 16px;
-      margin-top: -18px;
-      box-shadow: 0 6px 20px rgba(0, 245, 160, 0.35);
-    }
-
-    .toast {
-      position: fixed;
-      top: 72px;
-      left: 50%;
-      transform: translateX(-50%);
-      background: #10B981;
-      color: #041014;
+      background: var(--emerald);
+      color: #05120d !important;
       font-weight: 800;
-      padding: 10px 18px;
       border-radius: 12px;
-      font-size: 13px;
-      z-index: 999;
-      display: none;
-      box-shadow: 0 8px 25px rgba(0,0,0,0.4);
+      margin: 6px;
     }
   </style>
 </head>
 <body>
-
-  <!-- Top Header -->
   <header class="topbar">
-    <div class="brand">
-      <div class="brand-logo">V</div>
-      <div class="brand-text">
-        <h1>VEX MINING</h1>
-        <span>شبكة التعدين السحابي • TON</span>
-      </div>
-    </div>
     <div class="balance-pill">
-      <span class="en-num" id="header-balance" style="font-weight:700; font-size:15px;">0.00</span>
-      <span class="token-badge">$VEX</span>
+      <span id="balance">10.00</span>
+      <span>$VEX</span>
+    </div>
+
+    <div class="lang-switch" role="group" aria-label="Language switcher">
+      <button type="button" class="lang-btn active" data-lang="ar">AR</button>
+      <button type="button" class="lang-btn" data-lang="en">EN</button>
+      <button type="button" class="lang-btn" data-lang="ru">RU</button>
+    </div>
+
+    <div class="brand">
+      <div class="brand-meta">
+        <div class="brand-title">VEX MINING</div>
+        <div class="brand-sub" id="brandSub">شبكة التعدين السحابي • TON</div>
+      </div>
+      <div class="brand-badge">V</div>
     </div>
   </header>
 
-  <div id="toast" class="toast"></div>
+  <div class="tabs">
+    <button type="button" class="tab-btn" data-tab="bonus" id="tabBonus">المكافأة</button>
+    <button type="button" class="tab-btn" data-tab="boost" id="tabBoost">التعزيز</button>
+    <button type="button" class="tab-btn active" data-tab="tasks" id="tabTasks">المهام</button>
+    <button type="button" class="tab-btn" data-tab="refs" id="tabRefs">الإحالات</button>
+  </div>
 
   <main class="container">
+    <section id="panel-tasks" class="panel active">
+      <h2 id="tasksTitle">المهام الاجتماعية</h2>
+      <p class="desc" id="tasksDesc">أكمل المهمة واحصل على رصيد $VEX فوري.</p>
 
-    <!-- PAGE 1: HOME (الرئيسية - تصميم جديد يضع المكافأة اليومية والإحصائيات السريعة في الأعلى) -->
-    <section id="page-home" class="page active">
-      <!-- Quick 3-Card Telemetry -->
-      <div class="stats-grid-3">
-        <div class="stat-box">
-          <div class="label">السرعة الحالية</div>
-          <div class="val en-num" style="color:var(--accent-primary);"><span id="home-speed">25</span>/س</div>
-        </div>
-        <div class="stat-box">
-          <div class="label">مستوى التعزيز</div>
-          <div class="val en-num">LVL <span id="home-boost">0</span></div>
-        </div>
-        <div class="stat-box">
-          <div class="label">الإحالات</div>
-          <div class="val en-num" id="home-refs">0</div>
-        </div>
-      </div>
-
-      <!-- Daily Reward Banner (Moved to Top for instant engagement) -->
-      <div class="card" style="display:flex; justify-content:space-between; align-items:center; border-color: rgba(251, 191, 36, 0.35);">
+      <div class="task-item">
         <div>
-          <div style="font-size:12px; color:var(--accent-gold); font-weight:700;">🎁 المكافأة اليومية (يوم <span id="home-streak">1</span>/30)</div>
-          <div style="font-size:16px; font-weight:900; margin-top:2px;"><span class="en-num" id="home-daily-amt">10</span> <span style="color:var(--accent-primary);">$VEX</span> جاهزة</div>
+          <div class="task-title" id="channelTaskTitle">الانضمام لقناة $VEX الرسمية</div>
+          <div class="task-reward">+150 $VEX</div>
         </div>
-        <button class="btn-primary" style="width:auto; padding:10px 18px; background: linear-gradient(135deg, #FBBF24, #F59E0B);" onclick="claimDaily()">استلام</button>
+        <button type="button" id="channelBtn" class="btn-action" onclick="completeChannelTask()">تنفيذ</button>
       </div>
+      <div class="status-toast" id="statusToast"></div>
+    </section>
 
-      <!-- Central Mining Reactor -->
-      <div class="card reactor-card">
-        <div style="font-size:12px; color:var(--text-muted);">المفاعل السحابي النشط (سقف 24 ساعة)</div>
-        <div class="reactor-ring" id="reactor-ring">
-          <span style="font-size:11px; color:var(--text-muted);">المتراكم حالياً</span>
-          <div class="reactor-amount en-num" id="mined-amount">0.000</div>
-          <div class="reactor-sub" id="mining-status">جاهز للتشغيل</div>
-        </div>
-
-        <div style="display:flex; justify-content:space-between; font-size:11px; color:var(--text-muted);">
-          <span>سقف الدورة: <b class="en-num" id="cycle-cap">600</b> $VEX</span>
-          <span class="en-num" id="cycle-percent">0%</span>
-        </div>
-        <div class="progress-wrap">
-          <div class="progress-fill" id="cycle-bar"></div>
-        </div>
-
-        <button class="btn-primary" id="mine-btn" onclick="handleMiningAction()" style="margin-top:10px;">⚡ بدء التعدين الآن</button>
-      </div>
-
-      <!-- Quick Action Row -->
-      <div style="display:grid; grid-template-columns: 1fr 1fr; gap:10px;">
-        <button class="btn-secondary" onclick="switchTab('earn', 'boost')">🚀 مضاعفة السرعة (Boost)</button>
-        <button class="btn-secondary" onclick="switchTab('earn', 'referrals')">👥 دعوة الأصدقاء (+2%)</button>
+    <section id="panel-mine" class="panel">
+      <h2 id="mineTitle">التعدين السحابي</h2>
+      <p class="desc" id="mineDesc">اضغط على نواة $VEX لزيادة رصيدك التجريبي.</p>
+      <div class="mine-box">
+        <div class="mine-circle" id="mineCircle" onclick="tapMine()">تعدين +1</div>
+        <div class="mine-hint" id="mineHint">يمكنك ربط قاعدة بيانات حقيقية لاحقاً عبر البوت</div>
       </div>
     </section>
 
-    <!-- PAGE 2: EARN (الأرباح: مكافآت + تعزيز STON.fi + إحالات + مهام) -->
-    <section id="page-earn" class="page">
-      <div class="sub-tabs">
-        <div class="sub-tab active" id="tab-daily" onclick="switchEarnSub('daily')">المكافأة</div>
-        <div class="sub-tab" id="tab-boost" onclick="switchEarnSub('boost')">التعزيز</div>
-        <div class="sub-tab" id="tab-tasks" onclick="switchEarnSub('tasks')">المهام</div>
-        <div class="sub-tab" id="tab-referrals" onclick="switchEarnSub('referrals')">الإحالات</div>
-      </div>
-
-      <!-- Sub: Daily 30-day calendar -->
-      <div id="earn-daily" class="earn-sub">
-        <div class="card">
-          <div style="display:flex; justify-content:space-between; align-items:center;">
-            <h3>تقويم الـ 30 يوم</h3>
-            <span class="token-badge">UTC</span>
-          </div>
-          <p style="font-size:12px; color:var(--text-muted); margin-top:4px;">استلم مكافأتك يومياً لمضاعفة الجائزة حتى 234 $VEX.</p>
-          <div class="cal-grid" id="calendar-grid"></div>
-          <button class="btn-primary" style="margin-top:14px;" onclick="claimDaily()">🎁 استلام مكافأة اليوم</button>
-        </div>
-      </div>
-
-      <!-- Sub: Boost via STON.fi -->
-      <div id="earn-boost" class="earn-sub" style="display:none;">
-        <div class="card">
-          <h3>التعزيز التلقائي عبر محفظة TON</h3>
-          <p style="font-size:12px; color:var(--text-muted); margin:6px 0 12px;">
-            احتفظ بعملة <b style="color:var(--accent-primary);">$VEX</b> في محفظتك (TON) وسيقوم النظام برفع سرعة التعدين تلقائياً دون قفل عملاتك.
-          </p>
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px; margin-bottom:12px;">
-            <div class="stat-box">
-              <div class="label">رصيد $VEX بالمحفظة</div>
-              <div class="val en-num" id="onchain-vex">0</div>
-            </div>
-            <div class="stat-box">
-              <div class="label">المستوى التالي</div>
-              <div class="val en-num" style="color:var(--accent-gold);">500 $VEX</div>
-            </div>
-          </div>
-          <button class="btn-primary" onclick="openStonFi()">🔄 شراء $VEX عبر STON.fi</button>
-        </div>
-
-        <div class="card">
-          <h4 style="margin-bottom:8px;">مستويات السرعة (Boost Tiers)</h4>
-          <div style="font-size:12px; line-height:1.9; color:var(--text-muted);" id="boost-tiers-list"></div>
-        </div>
-      </div>
-
-      <!-- Sub: Tasks -->
-      <div id="earn-tasks" class="earn-sub" style="display:none;">
-        <div class="card">
-          <h3>المهام الاجتماعية</h3>
-          <p style="font-size:12px; color:var(--text-muted); margin-bottom:12px;">أكمل المهام واحصل على رصيد $VEX فوري.</p>
-          <div id="tasks-container"></div>
-        </div>
-      </div>
-
-      <!-- Sub: Referrals -->
-      <div id="earn-referrals" class="earn-sub" style="display:none;">
-        <div class="card" style="text-align:center;">
-          <h3>اربح <span style="color:var(--accent-primary);">2%</span> من تعدين أصدقائك</h3>
-          <p style="font-size:12px; color:var(--text-muted); margin:6px 0 14px;">تحصل تلقائياً على 2% من كل عملية مطالبة بالتعدين يقوم بها المدعوون.</p>
-          <input type="text" class="input-field en-num" id="ref-link" readonly style="text-align:center; margin-bottom:10px;" />
-          <div style="display:grid; grid-template-columns:1fr 1fr; gap:10px;">
-            <button class="btn-primary" onclick="shareRef()">📤 مشاركة الرابط</button>
-            <button class="btn-secondary" onclick="copyRef()">📋 نسخ الرابط</button>
-          </div>
-        </div>
-      </div>
+    <section id="panel-bonus" class="panel">
+      <h2 id="bonusTitle">المكافأة اليومية</h2>
+      <p class="desc" id="bonusDesc">ستتوفر هنا مكافآت الدخول اليومي قريباً.</p>
     </section>
 
-    <!-- PAGE 3: WALLET & WITHDRAW (المحفظة والسحب + الستاكينغ 50%) -->
-    <section id="page-wallet" class="page">
-      <div class="card">
-        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-          <h3>محفظة TON Connect</h3>
-          <span id="wallet-status-badge" style="font-size:11px; padding:3px 8px; border-radius:6px; background:rgba(239,68,68,0.2); color:#FCA5A5;">غير متصلة</span>
-        </div>
-        <div id="ton-connect-btn" style="margin-top:8px;"></div>
-      </div>
-
-      <div class="card">
-        <h3>سحب أرباح $VEX</h3>
-        <div class="input-group" style="margin-top:10px;">
-          <label>المبلغ المراد سحبه (الحد الأدنى 10,000 $VEX)</label>
-          <input type="number" class="input-field en-num" id="withdraw-amount" value="10000" oninput="calcWithdraw()" />
-        </div>
-
-        <div style="background:rgba(0,0,0,0.3); border-radius:12px; padding:12px; font-size:12px; line-height:1.8; margin-bottom:12px;">
-          <div style="display:flex; justify-content:space-between;">
-            <span style="color:var(--text-muted);">رسوم الشبكة (5%):</span>
-            <span class="en-num" id="w-fee">500 $VEX</span>
-          </div>
-          <div style="display:flex; justify-content:space-between;">
-            <span style="color:var(--accent-primary);">يصل لمحفظتك فوراً (50%):</span>
-            <span class="en-num" id="w-instant" style="color:var(--accent-primary); font-weight:700;">4750 $VEX</span>
-          </div>
-          <div style="display:flex; justify-content:space-between;">
-            <span style="color:var(--accent-secondary);">ستاكينغ مقفل 3 أشهر (50%):</span>
-            <span class="en-num" id="w-stake" style="color:var(--accent-secondary);">4750 $VEX</span>
-          </div>
-        </div>
-
-        <div class="input-group">
-          <label>عنوان محفظة TON للاستلام (UQ... / EQ...)</label>
-          <input type="text" class="input-field en-num" id="withdraw-address" placeholder="UQ..." />
-        </div>
-
-        <button class="btn-primary" onclick="submitWithdraw()">💸 تقديم طلب السحب</button>
-      </div>
+    <section id="panel-boost" class="panel">
+      <h2 id="boostTitle">التعزيز</h2>
+      <p class="desc" id="boostDesc">ترقيات سرعة التعدين ستكون متاحة هنا.</p>
     </section>
 
-    <!-- PAGE 4: PROFILE (الملف الشخصي واللغة) -->
-    <section id="page-profile" class="page">
-      <div class="card" style="display:flex; align-items:center; gap:14px;">
-        <div style="width:52px; height:52px; border-radius:16px; background:linear-gradient(135deg, var(--accent-primary), var(--accent-secondary)); color:#041014; display:flex; align-items:center; justify-content:center; font-size:22px; font-weight:900;" id="user-avatar">U</div>
-        <div>
-          <h3 id="user-name">مستخدم تيليجرام</h3>
-          <div style="font-size:12px; color:var(--text-muted);" class="en-num">ID: <span id="user-id">000000</span></div>
-        </div>
-      </div>
-
-      <div class="card">
-        <h4 style="margin-bottom:10px;">لغة الواجهة</h4>
-        <div style="display:grid; grid-template-columns:1fr 1fr; gap:8px;">
-          <button class="btn-secondary" style="border-color:var(--accent-primary);">🇸🇦 العربية</button>
-          <button class="btn-secondary" onclick="showToast('English mode coming soon')">🇬🇧 English</button>
-        </div>
-      </div>
+    <section id="panel-refs" class="panel">
+      <h2 id="refsTitle">الإحالات</h2>
+      <p class="desc" id="refsDesc">شارك رابط بوتك مع أصدقائك لدعوتهم إلى شبكة $VEX.</p>
     </section>
-
   </main>
 
-  <!-- Bottom Navigation (Rearranged: Wallet, Earn, Mining Center, Home, Profile) -->
   <nav class="bottom-nav">
-    <div class="nav-item active" id="nav-home" onclick="switchTab('home')">
-      <span>🏠</span>
-      <span>الرئيسية</span>
-    </div>
-    <div class="nav-item" id="nav-earn" onclick="switchTab('earn', 'daily')">
-      <span>💎</span>
-      <span>الأرباح</span>
-    </div>
-    <div class="nav-item nav-center" onclick="handleMiningAction()">
-      <span>⛏️</span>
-      <span>تعدين</span>
-    </div>
-    <div class="nav-item" id="nav-wallet" onclick="switchTab('wallet')">
-      <span>🛡️</span>
-      <span>المحفظة</span>
-    </div>
-    <div class="nav-item" id="nav-profile" onclick="switchTab('profile')">
-      <span>👤</span>
-      <span>حسابي</span>
-    </div>
+    <button type="button" class="nav-item" id="navHome" onclick="showTab('bonus')">الرئيسية</button>
+    <button type="button" class="nav-item" id="navEarn" onclick="showTab('refs')">الأرباح</button>
+    <button type="button" class="nav-item nav-center" id="navMine" onclick="showTab('mine')">تعدين</button>
+    <button type="button" class="nav-item" id="navAccount" onclick="showTab('tasks')">حسابي</button>
   </nav>
 
   <script>
-    const tg = window.Telegram.WebApp;
-    tg.expand();
+    // ضع رابط قناتك الرسمية هنا عندما تنشئها، مثلاً: "https://t.me/VexOfficialChannel"
+    const OFFICIAL_CHANNEL_URL = "https://t.me/telegram";
+    const CHANNEL_REWARD = 150;
 
-    // App State (Persisted in LocalStorage + Ready for Backend API sync)
-    const TOKEN_SYMBOL = "$VEX";
-    let state = JSON.parse(localStorage.getItem("vex_state")) || {
-      balance: 0,
-      isMining: false,
-      miningStartTime: null,
-      baseSpeedPerHour: 25,
-      boostLevel: 0,
-      dailyStreak: 1,
-      lastDailyClaim: null,
-      completedTasks: [],
-      referrals: 0
+    const TRANSLATIONS = {
+      ar: {
+        dir: "rtl",
+        brandSub: "شبكة التعدين السحابي • TON",
+        tabBonus: "المكافأة",
+        tabBoost: "التعزيز",
+        tabTasks: "المهام",
+        tabRefs: "الإحالات",
+        tasksTitle: "المهام الاجتماعية",
+        tasksDesc: "أكمل المهمة واحصل على رصيد $VEX فوري.",
+        channelTaskTitle: "الانضمام لقناة $VEX الرسمية",
+        doTask: "تنفيذ",
+        completed: "مكتمل",
+        rewardClaimed: "تمت إضافة +150 $VEX إلى رصيدك.",
+        mineTitle: "التعدين السحابي",
+        mineDesc: "اضغط على نواة $VEX لزيادة رصيدك التجريبي.",
+        mineBtn: "تعدين +1",
+        mineHint: "يمكنك ربط قاعدة بيانات حقيقية لاحقاً عبر البوت",
+        bonusTitle: "المكافأة اليومية",
+        bonusDesc: "ستتوفر هنا مكافآت الدخول اليومي قريباً.",
+        boostTitle: "التعزيز",
+        boostDesc: "ترقيات سرعة التعدين ستكون متاحة هنا.",
+        refsTitle: "الإحالات",
+        refsDesc: "شارك رابط بوتك مع أصدقائك لدعوتهم إلى شبكة $VEX.",
+        navHome: "الرئيسية",
+        navEarn: "الأرباح",
+        navMine: "تعدين",
+        navAccount: "حسابي"
+      },
+      en: {
+        dir: "ltr",
+        brandSub: "Cloud Mining Network • TON",
+        tabBonus: "Bonus",
+        tabBoost: "Boost",
+        tabTasks: "Tasks",
+        tabRefs: "Referrals",
+        tasksTitle: "Social Tasks",
+        tasksDesc: "Complete the task and earn an instant $VEX reward.",
+        channelTaskTitle: "Join the Official $VEX Channel",
+        doTask: "Start",
+        completed: "Completed",
+        rewardClaimed: "+150 $VEX has been added to your balance.",
+        mineTitle: "Cloud Mining",
+        mineDesc: "Tap the $VEX core to increase your test balance.",
+        mineBtn: "Mine +1",
+        mineHint: "You can connect a live database via the bot backend later",
+        bonusTitle: "Daily Bonus",
+        bonusDesc: "Daily check-in rewards will be available here soon.",
+        boostTitle: "Boost",
+        boostDesc: "Mining speed upgrades will be available here.",
+        refsTitle: "Referrals",
+        refsDesc: "Share your bot link with friends to invite them to the $VEX network.",
+        navHome: "Home",
+        navEarn: "Earn",
+        navMine: "Mine",
+        navAccount: "Account"
+      },
+      ru: {
+        dir: "ltr",
+        brandSub: "Облачный майнинг • TON",
+        tabBonus: "Бонус",
+        tabBoost: "Ускорение",
+        tabTasks: "Задания",
+        tabRefs: "Рефералы",
+        tasksTitle: "Социальные задания",
+        tasksDesc: "Выполните задание и получите мгновенную награду в $VEX.",
+        channelTaskTitle: "Подписаться на официальный канал $VEX",
+        doTask: "Выполнить",
+        completed: "Выполнено",
+        rewardClaimed: "+150 $VEX добавлено на ваш баланс.",
+        mineTitle: "Облачный майнинг",
+        mineDesc: "Нажмите на ядро $VEX, чтобы увеличить тестовый баланс.",
+        mineBtn: "Майнить +1",
+        mineHint: "Позже можно подключить реальную базу данных через бэкенд бота",
+        bonusTitle: "Ежедневный бонус",
+        bonusDesc: "Награды за ежедневный вход скоро появятся здесь.",
+        boostTitle: "Ускорение",
+        boostDesc: "Улучшения скорости майнинга будут доступны здесь.",
+        refsTitle: "Рефералы",
+        refsDesc: "Поделитесь ссылкой на бота с друзьями, чтобы пригласить их в сеть $VEX.",
+        navHome: "Главная",
+        navEarn: "Доход",
+        navMine: "Майнинг",
+        navAccount: "Профиль"
+      }
     };
 
-    const BOOST_TIERS = [
-      { lvl: 0, req: 0, per24h: 600 },
-      { lvl: 1, req: 500, per24h: 660 },
-      { lvl: 2, req: 1500, per24h: 720 },
-      { lvl: 3, req: 2500, per24h: 780 },
-      { lvl: 4, req: 3500, per24h: 840 },
-      { lvl: 5, req: 5000, per24h: 900 },
-      { lvl: 6, req: 7000, per24h: 960 },
-      { lvl: 7, req: 9000, per24h: 1020 },
-      { lvl: 8, req: 12000, per24h: 1080 },
-      { lvl: 9, req: 15000, per24h: 1140 },
-      { lvl: 10, req: 25000, per24h: 1200 }
-    ];
+    let currentLang = ["ar", "en", "ru"].includes(localStorage.getItem("vex_lang"))
+      ? localStorage.getItem("vex_lang")
+      : "ar";
+    let balance = Number(localStorage.getItem("vex_balance") || "10");
+    let channelClaimed = localStorage.getItem("vex_channel_claimed") === "true";
 
-    const TASKS = [
-      { id: "tg_channel", title: "الانضمام لقناة $VEX الرسمية", reward: 150, url: "https://t.me/telegram" },
-      { id: "tg_chat", title: "الانضمام لمجتمع النقاش", reward: 100, url: "https://t.me/telegram" },
-      { id: "x_follow", title: "متابعة حساب المشروع على X", reward: 200, url: "https://x.com" }
-    ];
-
-    function saveState() {
-      localStorage.setItem("vex_state", JSON.stringify(state));
+    if (window.Telegram && window.Telegram.WebApp) {
+      window.Telegram.WebApp.ready();
+      window.Telegram.WebApp.expand();
     }
 
-    function showToast(msg) {
-      const t = document.getElementById("toast");
-      t.innerText = msg;
-      t.style.display = "block";
-      setTimeout(() => { t.style.display = "none"; }, 2600);
-    }
+    function applyLanguage(lang) {
+      const dict = TRANSLATIONS[lang] || TRANSLATIONS.ar;
+      currentLang = lang;
+      localStorage.setItem("vex_lang", lang);
+      document.documentElement.lang = lang;
+      document.documentElement.dir = dict.dir;
 
-    // Init User Info from Telegram
-    function initUser() {
-      const user = tg.initDataUnsafe?.user || { id: 878365489, first_name: "المعدّن الذكي" };
-      document.getElementById("user-name").innerText = user.first_name;
-      document.getElementById("user-id").innerText = user.id;
-      document.getElementById("user-avatar").innerText = user.first_name.charAt(0).toUpperCase();
-      document.getElementById("ref-link").value = `https://t.me/VexMiningBot/app?startapp=ref_${user.id}`;
-    }
-
-    // Navigation
-    function switchTab(page, sub = null) {
-      document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
-      document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
-      document.getElementById(`page-${page}`).classList.add("active");
-      const navEl = document.getElementById(`nav-${page}`);
-      if (navEl) navEl.classList.add("active");
-      if (sub && page === "earn") switchEarnSub(sub);
-    }
-
-    function switchEarnSub(sub) {
-      document.querySelectorAll(".earn-sub").forEach(s => s.style.display = "none");
-      document.querySelectorAll(".sub-tab").forEach(t => t.classList.remove("active"));
-      document.getElementById(`earn-${sub}`).style.display = "block";
-      document.getElementById(`tab-${sub}`).classList.add("active");
-    }
-
-    // Mining Engine
-    function getCurrentSpeed() {
-      const tier = BOOST_TIERS[state.boostLevel] || BOOST_TIERS[0];
-      return tier.per24h / 24;
-    }
-
-    function getMinedSoFar() {
-      if (!state.isMining || !state.miningStartTime) return 0;
-      const elapsedHours = Math.min(24, (Date.now() - state.miningStartTime) / 3600000);
-      return elapsedHours * getCurrentSpeed();
-    }
-
-    function handleMiningAction() {
-      if (!state.isMining) {
-        state.isMining = true;
-        state.miningStartTime = Date.now();
-        saveState();
-        showToast("⚡ تم تشغيل مفاعل التعدين بنجاح!");
-      } else {
-        const mined = getMinedSoFar();
-        if (mined < 1) {
-          showToast("⏳ يجب تجميع 1 $VEX على الأقل للاستلام");
-          return;
-        }
-        state.balance += mined;
-        state.miningStartTime = Date.now();
-        saveState();
-        showToast(`✅ تم إضافة ${mined.toFixed(2)} $VEX إلى رصيدك!`);
-      }
-      updateUI();
-    }
-
-    // Daily Reward
-    function getDailyRewardAmount(day) {
-      return 10 + (day - 1) * 8;
-    }
-
-    function claimDaily() {
-      const todayStr = new Date().toISOString().slice(0, 10);
-      if (state.lastDailyClaim === todayStr) {
-        showToast("✅ لقد استلمت مكافأة اليوم بالفعل!");
-        return;
-      }
-      const amt = getDailyRewardAmount(state.dailyStreak);
-      state.balance += amt;
-      state.lastDailyClaim = todayStr;
-      state.dailyStreak = state.dailyStreak >= 30 ? 1 : state.dailyStreak + 1;
-      saveState();
-      renderCalendar();
-      updateUI();
-      showToast(`🎁 مبروك! حصلت على ${amt} $VEX`);
-    }
-
-    function renderCalendar() {
-      const grid = document.getElementById("calendar-grid");
-      grid.innerHTML = "";
-      for (let d = 1; d <= 30; d++) {
-        const amt = getDailyRewardAmount(d);
-        const cls = d < state.dailyStreak ? "cal-day claimed" : (d === state.dailyStreak ? "cal-day today" : "cal-day");
-        grid.innerHTML += `<div class="${cls}"><div class="en-num" style="color:var(--text-muted)">D${d}</div><div class="en-num" style="font-weight:700">${amt}</div></div>`;
-      }
-    }
-
-    function renderBoostTiers() {
-      const box = document.getElementById("boost-tiers-list");
-      box.innerHTML = BOOST_TIERS.map(t =>
-        `<div style="display:flex; justify-content:space-between; border-bottom:1px solid rgba(255,255,255,0.05); padding:4px 0;">
-          <span>المستوى ${t.lvl} (${t.req} $VEX)</span>
-          <span class="en-num" style="color:var(--accent-primary);">${t.per24h} $VEX / 24h</span>
-        </div>`
-      ).join("");
-    }
-
-    function renderTasks() {
-      const container = document.getElementById("tasks-container");
-      container.innerHTML = TASKS.map(task => {
-        const done = state.completedTasks.includes(task.id);
-        return `
-          <div style="display:flex; justify-content:space-between; align-items:center; padding:12px 0; border-bottom:1px solid rgba(255,255,255,0.06);">
-            <div>
-              <div style="font-size:13px; font-weight:700;">${task.title}</div>
-              <div style="font-size:11px; color:var(--accent-primary);" class="en-num">+${task.reward} $VEX</div>
-            </div>
-            <button class="${done ? 'btn-secondary' : 'btn-primary'}" style="width:auto; padding:7px 14px; font-size:12px;" onclick="completeTask('${task.id}', ${task.reward}, '${task.url}')">
-              ${done ? 'مكتملة ✓' : 'تنفيذ'}
-            </button>
-          </div>
-        `;
-      }).join("");
-    }
-
-    function completeTask(id, reward, url) {
-      if (state.completedTasks.includes(id)) return;
-      window.open(url, "_blank");
-      state.completedTasks.push(id);
-      state.balance += reward;
-      saveState();
-      renderTasks();
-      updateUI();
-      showToast(`🎉 تم إضافة ${reward} $VEX!`);
-    }
-
-    // Withdraw Calculator
-    function calcWithdraw() {
-      const amt = parseFloat(document.getElementById("withdraw-amount").value) || 0;
-      const fee = amt * 0.05;
-      const net = Math.max(0, amt - fee);
-      document.getElementById("w-fee").innerText = `${fee.toFixed(0)} $VEX`;
-      document.getElementById("w-instant").innerText = `${(net * 0.5).toFixed(0)} $VEX`;
-      document.getElementById("w-stake").innerText = `${(net * 0.5).toFixed(0)} $VEX`;
-    }
-
-    function submitWithdraw() {
-      const amt = parseFloat(document.getElementById("withdraw-amount").value) || 0;
-      const addr = document.getElementById("withdraw-address").value.trim();
-      if (amt < 10000) return showToast("⚠️ الحد الأدنى للسحب هو 10,000 $VEX");
-      if (state.balance < amt) return showToast("⚠️ رصيدك الحالي غير كافٍ");
-      if (!addr.startsWith("UQ") && !addr.startsWith("EQ")) return showToast("⚠️ أدخل عنوان محفظة TON صحيح");
-      state.balance -= amt;
-      saveState();
-      updateUI();
-      showToast("✅ تم إرسال طلب السحب للمراجعة بنجاح!");
-    }
-
-    function copyRef() {
-      const inp = document.getElementById("ref-link");
-      inp.select();
-      navigator.clipboard.writeText(inp.value);
-      showToast("📋 تم نسخ رابط الإحالة!");
-    }
-
-    function shareRef() {
-      const url = encodeURIComponent(document.getElementById("ref-link").value);
-      const text = encodeURIComponent("ابدأ تعدين عملة $VEX مجاناً الآن على شبكة TON!");
-      tg.openTelegramLink(`https://t.me/share/url?url=${url}&text=${text}`);
-    }
-
-    function openStonFi() {
-      window.open("https://app.ston.fi/swap", "_blank");
-    }
-
-    // Live UI Ticker
-    function updateUI() {
-      const speed = getCurrentSpeed();
-      const cap = speed * 24;
-      const mined = getMinedSoFar();
-      const pct = Math.min(100, (mined / cap) * 100);
-
-      document.getElementById("header-balance").innerText = state.balance.toFixed(2);
-      document.getElementById("home-speed").innerText = speed.toFixed(0);
-      document.getElementById("home-boost").innerText = state.boostLevel;
-      document.getElementById("home-refs").innerText = state.referrals;
-      document.getElementById("home-streak").innerText = state.dailyStreak;
-      document.getElementById("home-daily-amt").innerText = getDailyRewardAmount(state.dailyStreak);
-
-      document.getElementById("mined-amount").innerText = mined.toFixed(3);
-      document.getElementById("cycle-cap").innerText = cap.toFixed(0);
-      document.getElementById("cycle-percent").innerText = `${pct.toFixed(1)}%`;
-      document.getElementById("cycle-bar").style.width = `${pct}%`;
-
-      const ring = document.getElementById("reactor-ring");
-      const btn = document.getElementById("mine-btn");
-      const status = document.getElementById("mining-status");
-
-      if (state.isMining) {
-        ring.classList.add("mining");
-        status.innerText = "جاري التعدين التلقائي...";
-        btn.innerText = `📥 استلام (${mined.toFixed(2)} $VEX)`;
-      } else {
-        ring.classList.remove("mining");
-        status.innerText = "متوقف — اضغط للبدء";
-        btn.innerText = "⚡ بدء التعدين الآن";
-      }
-    }
-
-    // TON Connect Init
-    try {
-      const tonConnectUI = new TON_CONNECT_UI.TonConnectUI({
-        manifestUrl: 'https://ton-connect.github.io/demo-dapp-with-wallet/tonconnect-manifest.json',
-        buttonRootId: 'ton-connect-btn'
+      document.querySelectorAll(".lang-btn").forEach((btn) => {
+        btn.classList.toggle("active", btn.dataset.lang === lang);
       });
-      tonConnectUI.onStatusChange(wallet => {
-        const badge = document.getElementById("wallet-status-badge");
-        if (wallet) {
-          badge.innerText = "متصلة ✓";
-          badge.style.background = "rgba(0, 245, 160, 0.2)";
-          badge.style.color = "#00F5A0";
+
+      const textMap = {
+        brandSub: dict.brandSub,
+        tabBonus: dict.tabBonus,
+        tabBoost: dict.tabBoost,
+        tabTasks: dict.tabTasks,
+        tabRefs: dict.tabRefs,
+        tasksTitle: dict.tasksTitle,
+        tasksDesc: dict.tasksDesc,
+        channelTaskTitle: dict.channelTaskTitle,
+        mineTitle: dict.mineTitle,
+        mineDesc: dict.mineDesc,
+        mineCircle: dict.mineBtn,
+        mineHint: dict.mineHint,
+        bonusTitle: dict.bonusTitle,
+        bonusDesc: dict.bonusDesc,
+        boostTitle: dict.boostTitle,
+        boostDesc: dict.boostDesc,
+        refsTitle: dict.refsTitle,
+        refsDesc: dict.refsDesc,
+        navHome: dict.navHome,
+        navEarn: dict.navEarn,
+        navMine: dict.navMine,
+        navAccount: dict.navAccount
+      };
+
+      Object.entries(textMap).forEach(([id, value]) => {
+        const el = document.getElementById(id);
+        if (el) el.textContent = value;
+      });
+
+      renderChannelButton();
+    }
+
+    function renderBalance() {
+      document.getElementById("balance").textContent = balance.toFixed(2);
+      localStorage.setItem("vex_balance", String(balance));
+    }
+
+    function renderChannelButton() {
+      const dict = TRANSLATIONS[currentLang] || TRANSLATIONS.ar;
+      const btn = document.getElementById("channelBtn");
+      if (!btn) return;
+      if (channelClaimed) {
+        btn.textContent = dict.completed;
+        btn.classList.add("done");
+      } else {
+        btn.textContent = dict.doTask;
+        btn.classList.remove("done");
+      }
+    }
+
+    function showTab(tabName) {
+      document.querySelectorAll(".tab-btn").forEach((b) => {
+        b.classList.toggle("active", b.dataset.tab === tabName);
+      });
+      document.querySelectorAll(".panel").forEach((p) => {
+        p.classList.remove("active");
+      });
+      const target = document.getElementById("panel-" + tabName);
+      if (target) target.classList.add("active");
+    }
+
+    document.querySelectorAll(".lang-btn").forEach((btn) => {
+      btn.addEventListener("click", () => applyLanguage(btn.dataset.lang));
+    });
+
+    document.querySelectorAll(".tab-btn").forEach((btn) => {
+      btn.addEventListener("click", () => showTab(btn.dataset.tab));
+    });
+
+    function tapMine() {
+      balance += 1;
+      renderBalance();
+    }
+
+    function completeChannelTask() {
+      const dict = TRANSLATIONS[currentLang] || TRANSLATIONS.ar;
+      if (OFFICIAL_CHANNEL_URL) {
+        if (window.Telegram && window.Telegram.WebApp && OFFICIAL_CHANNEL_URL.startsWith("https://t.me/")) {
+          window.Telegram.WebApp.openTelegramLink(OFFICIAL_CHANNEL_URL);
         } else {
-          badge.innerText = "غير متصلة";
-          badge.style.background = "rgba(239, 68, 68, 0.2)";
-          badge.style.color = "#FCA5A5";
+          window.open(OFFICIAL_CHANNEL_URL, "_blank", "noopener,noreferrer");
         }
-      });
-    } catch (e) { console.log("TON Connect init skipped locally"); }
+      }
 
-    initUser();
-    renderCalendar();
-    renderBoostTiers();
-    renderTasks();
-    updateUI();
-    setInterval(updateUI, 1000);
+      if (!channelClaimed) {
+        channelClaimed = true;
+        balance += CHANNEL_REWARD;
+        localStorage.setItem("vex_channel_claimed", "true");
+        renderBalance();
+        renderChannelButton();
+        const toast = document.getElementById("statusToast");
+        if (toast) toast.textContent = dict.rewardClaimed;
+      }
+    }
+
+    renderBalance();
+    applyLanguage(currentLang);
   </script>
 </body>
 </html>
